@@ -30,7 +30,7 @@ Canonical rules for working on this repository (CLAUDE.md points here). Usage do
 ## Commands
 
 ```bash
-bun install          # installs the pre-commit hook: gitleaks, lint-staged, typecheck, tests, rebuild + stage dist/
+bun install          # turns on the pre-commit checks (lefthook.yml): gitleaks, lint, format, typecheck, tests, rebuild + stage dist/
 bun test
 bun run verify       # lint + format check + typecheck + tests + build + dist/ unchanged — what CI runs
 ```

@@ -1,0 +1,26 @@
+# The checks before every commit, in order; the first failure stops it. `bun install` turns them on.
+# By hand: bunx lefthook run pre-commit
+pre-commit:
+  piped: true
+  jobs:
+    - name: secrets
+      run: gitleaks git --pre-commit --staged --redact --no-banner --verbose
+      fail_text: 'unstage a real secret and rotate it; allowlist a value that is not a secret, narrowly, in .gitleaks.toml. gitleaks missing: brew install gitleaks'
+    - name: lint
+      glob: '*.{js,cjs,mjs,jsx,ts,tsx,mts,cts}'
+      run: bunx oxlint --type-aware --fix --deny-warnings --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+    - name: format
+      glob: '*.{js,cjs,mjs,jsx,ts,tsx,mts,cts,json,jsonc,md,mdx,css,scss,less,html,yaml,yml,toml}'
+      run: bun fmt --no-error-on-unmatched-pattern {staged_files}
+      stage_fixed: true
+    - name: typecheck
+      glob: '*.{js,cjs,mjs,jsx,ts,tsx,mts,cts,json}'
+      run: bun run typecheck
+    - name: tests
+      glob: '{src/**,test/**,action.yml,package.json,bun.lock,tsconfig.json}'
+      run: bun test
+    # The action runs dist/index.mjs, so the committed bundle always matches src/.
+    - name: bundle
+      glob: '{src/**,package.json,bun.lock,tsconfig.json}'
+      run: bun run build && git add dist
