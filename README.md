@@ -177,6 +177,7 @@ Any value `runs-on` accepts works as a `runs-on` tier or `fallback`. Label names
 | [WarpBuild](https://docs.warpbuild.com)                                         | `warp-ubuntu-latest-x64-4x`                                                               |
 | [Ubicloud](https://www.ubicloud.com/docs/github-actions-integration/quickstart) | `ubicloud-standard-4`                                                                     |
 | [RunsOn](https://runs-on.com) (labels carry the run id)                         | `runs-on=${{ github.run_id }}/runner=4cpu-linux-x64`                                      |
+| [Zipline](https://zipline.fast/docs/sizes)                                      | `zipline` · `zipline-4vcpu` · `zipline-4vcpu-ubuntu-2604`                                 |
 
 ## Recipes
 
