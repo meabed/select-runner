@@ -108,6 +108,8 @@ jobs:
           SELECTIONS: ${{ steps.pools.outputs.selections }}
           API_ERROR: ${{ steps.api-error.outputs.runs-on }}
           API_ERROR_REASON: ${{ steps.api-error.outputs.reason }}
+          # A pull request from a fork never reaches the API: the action treats it as untrusted.
+          API_ERROR_EXPECTED: ${{ github.event.pull_request.head.repo.fork && 'untrusted run' || 'HTTP 403' }}
         run: |
           set -x
           test "$FORCED" = '["self-hosted","linux"]'
@@ -121,7 +123,7 @@ jobs:
           test "$BUILD_RUNS_ON" = '"ubuntu-latest"'
           test "$(jq -r '.build.index' <<<"$SELECTIONS")" = 1
           test "$API_ERROR" = '"ubuntu-latest"'
-          case "$API_ERROR_REASON" in *"HTTP 403"*) ;; *) exit 1 ;; esac
+          case "$API_ERROR_REASON" in *"$API_ERROR_EXPECTED"*) ;; *) exit 1 ;; esac
 
   # The outputs feed runs-on directly (plain and per-pool).
   use-output:
